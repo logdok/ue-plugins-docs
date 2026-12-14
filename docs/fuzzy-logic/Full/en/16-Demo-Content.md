@@ -2,10 +2,12 @@
 
 *🇬🇧 English | [🇺🇦 Українська](../uk/16-Demo-Content.md)*
 
-The plugin includes two ready-made maps. If the `Plugins` root isn't visible in the Content Browser, enable it first via the settings (gear) icon → **Show Plugin Content**, then browse to **Plugins → Fuzzy Logic Content → Demo**, where each demo has its own subfolder:
+The plugin includes four ready-made maps. If the `Plugins` root isn't visible in the Content Browser, enable it first via the settings (gear) icon → **Show Plugin Content**, then browse to **Plugins → Fuzzy Logic Content → Demo**, where each demo has its own subfolder:
 
 - `FuzzyDroneArena/Maps/FuzzyDroneArena`;
-- `FuzzyTurretDefense/Maps/FuzzyTurretDefense`.
+- `FuzzyTurretDefense/Maps/FuzzyTurretDefense`;
+- `FuzzyRocketLanding/Maps/FuzzyRocketLanding`;
+- [`FuzzyCanyonChase/Maps/FuzzyCanyonChase`](21-Canyon-Chase-Demo.md) — a group flight through a canyon, tunnels, and under a bridge.
 
 The data, Blueprints, materials, and maps live under `Plugins/FuzzyLogic/Content/Demo`. Their packages belong to the plugin, so there's no need to copy files into your project's `Content`.
 
@@ -13,7 +15,7 @@ The data, Blueprints, materials, and maps live under `Plugins/FuzzyLogic/Content
 
 `FuzzyLogic` contains the fuzzy-inference core. The Drone Arena code is factored into a separate runtime module, `FuzzyLogicDemo`; it isn't a dependency of the core and doesn't change how systems, components, JSON, or UMG work.
 
-The module is required by the Drone Arena and Turret Defense maps. In Turret Defense, the turret's gameplay behavior, targets, projectiles, and physical shell casings are all assembled in Blueprints; the module only adds the orbital controller and the live fuzzy-inference panel in the viewport. Shell casings eject from the gun's side port, react to physics, accumulate on the floor for up to 14 seconds, and then disappear automatically.
+The module is required by all four demo maps. In Turret Defense, the turret's gameplay behavior, targets, projectiles, and physical shell casings are all assembled in Blueprints; the module only adds the orbital controller and the live fuzzy-inference panel in the viewport. Shell casings eject from the gun's side port, react to physics, accumulate on the floor for up to 14 seconds, and then disappear automatically. In Rocket Landing, the module contains the rocket, landing pad, view controller, and HUD.
 
 ## The Fire Control Panel in Turret Defense
 

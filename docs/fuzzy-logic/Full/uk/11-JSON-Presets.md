@@ -54,17 +54,20 @@ FFuzzySystemJson::ResolveProjectRelativePath(
 
 Кожна операція повертає `bool`; `OutError` пояснює невдачу.
 
-## Схема 2
+## Схема 3
 
 ```json
 {
-  "SchemaVersion": 2,
+  "SchemaVersion": 3,
   "Settings": {
     "AndOperator": "Minimum",
     "OrOperator": "Maximum",
     "Implication": "Clip",
     "Aggregation": "Maximum",
     "DefuzzificationMethod": "Centroid",
+    "MissingInputPolicy": "UseDefault",
+    "OutOfRangeInputPolicy": "Clamp",
+    "NoActivationPolicy": "RangeMidpoint",
     "SampleCount": 201
   },
   "Inputs": [
@@ -100,20 +103,22 @@ FFuzzySystemJson::ResolveProjectRelativePath(
   ],
   "Rules": [
     "IF Distance IS Near THEN Aggression IS Bold"
-  ]
+  ],
+  "Conflicts": []
 }
 ```
 
 ## Поля
 
-- `SchemaVersion` — версія формату. Документ із новішою невідомою версією відхиляється.
+- `SchemaVersion` — технічний номер формату. Імпорт приймає лише точне значення поточної схеми; конвертації старих документів немає.
 - `Settings` — усі математичні налаштування; відсутні поля отримують типові значення.
 - `Inputs`, `Outputs` — масиви змінних.
 - `Name` і `Range` — обов’язкові для змінної.
 - `DefaultValue` — типово `0`.
 - `Sets` — масив множин із `Name` та `Function`.
 - `Rules` — масив авторського тексту правил.
+- `Conflicts` — необов’язкові авторські пари несумісних наслідків і пороги їхньої сили.
 
 `Function.Type` приймає `Triangle`, `Trapezoid`, `Gaussian`, `Bell`, `Sigmoid`, `Ramp`, `JShape`, `Singleton`, `Constant` або зареєстрований власний тип. Кожна форма підтримує `"Inverted": true`.
 
-Невідомий тип, пошкоджений або обрізаний JSON завершується чистою помилкою без аварійного завершення редактора.
+Імпорт атомарний: невідомий тип, `NaN`/нескінченність, пошкоджений або обрізаний документ повертає помилку й не змінює попередню систему. `SchemaVersion` захищає формат файлу; окремого поля версії мови правил немає, бо підтримується одна актуальна граматика.

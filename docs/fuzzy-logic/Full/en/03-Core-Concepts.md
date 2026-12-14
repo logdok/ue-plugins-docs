@@ -68,9 +68,9 @@ Defuzzification returns a crisp result from the aggregated surface. The most com
 |---|---|
 | `bSuccess` | Whether inference completed without errors |
 | `InputMemberships` | Degrees of membership of the inputs |
-| `OutputActivations` | Activations of the output sets |
+| `OutputActivations` | Output-set activations after consequent hedges |
 | `Outputs` | Crisp numbers by output name |
-| `RuleActivations` | Strength of each authored rule |
+| `RuleActivations` | Weighted antecedent strength of each authored rule, before consequent hedges |
 | `Diagnostics` | Errors, warnings, and info |
 
 ## Data Asset and Inline System

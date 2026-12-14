@@ -47,7 +47,12 @@ const TMap<FName, float> Inputs = {
     { TEXT("Health"), 72.0f }
 };
 const FFuzzyInferenceResult Result = Engine.Evaluate(Inputs);
-const float Aggression = Result.GetOutput(TEXT("Aggression"), 0.0f);
+float Aggression = 0.0f;
+EFuzzyOutputStatus Status;
+if (!Result.TryGetOutput(TEXT("Aggression"), Aggression, Status, true))
+{
+    return;
+}
 ```
 
 `Compile` parses the rules and links them to indices once. After that, `Evaluate` no longer looks up rule strings.
@@ -150,7 +155,8 @@ Hold the engine for the agent's lifetime rather than calling `GetEngine` every f
 | Method | Purpose |
 |---|---|
 | `GetEngine` | The shared compiled engine, compiling on first request. Null for a null asset |
-| `EvaluateAsset` / `EvaluateAssetOutput` | One-call evaluation, also available to Blueprint |
+| `EvaluateAsset` / `EvaluateAssetWithTrace` | Full result with selected explanation detail |
+| `TryEvaluateAssetOutput` | Strict output access with a status |
 | `PrepareAsset` | Compile ahead of time, e.g. during a loading screen |
 | `ValidateAsset` | Compile if needed and collect the diagnostics |
 | `InvalidateAsset` / `InvalidateAll` | Drop a cached compilation after changing a system at runtime |
@@ -183,6 +189,27 @@ if (Engine.BuildOutputSurface(TEXT("Aggression"), Result.RuleActivations, Surfac
 ```
 
 `Centroid`, `Bisector`, `MeanOfMaxima`, `SmallestOfMaxima`, `LargestOfMaxima`, `WeightedAverage`, and a generic `Apply` are all available.
+
+## Custom Hedge
+
+Register pure modifiers during your module startup, before loading or compiling fuzzy systems:
+
+```cpp
+#include "Types/FuzzyRuleExpression.h"
+
+FFuzzyHedgeDefinition Intensify;
+Intensify.Id = TEXT("INTENSIFY");
+Intensify.SemanticVersion = TEXT("mygame.intensify/1");
+Intensify.Transform = [](float U) { return U * U * U; };
+
+FText Error;
+if (!FFuzzyHedgeRegistry::Get().Register(Intensify, Error))
+{
+    UE_LOG(LogTemp, Error, TEXT("%s"), *Error.ToString());
+}
+```
+
+A rule can then say `IF Signal IS INTENSIFY High THEN Response IS Strong`. The ID must be a portable identifier; the function must be pure, deterministic, and return a finite value in `[0,1]`. Registration samples 257 points across the range and rejects duplicate IDs. `Compile` copies the definition, so later registrations cannot alter an existing engine snapshot. Another implementation must provide the same ID and `SemanticVersion`; a missing implementation is a configuration error.
 
 ## Threading
 

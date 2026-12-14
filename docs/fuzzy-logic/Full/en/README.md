@@ -6,7 +6,7 @@
 
 Systems are stored as reusable `UFuzzySystemAsset`s, can run directly inside a `UFuzzyLogicComponent`, are imported and exported as JSON, are checked by the editor, and are visualized in Slate and UMG.
 
-> **Fuzzy Logic 1.0**, for Unreal Engine 5.8. What's new in this release — [Release Notes](Release-Notes.md).
+> Documentation for the **Fuzzy Logic** plugin for Unreal Engine. Current-cycle changes are listed in [Release Notes](Release-Notes.md).
 
 ## Quick Start
 
@@ -44,3 +44,5 @@ Systems are stored as reusable `UFuzzySystemAsset`s, can run directly inside a `
 16. [Demo Content](16-Demo-Content.md) — maps, a separate module, and excluding Demo from the build.
 17. [Fuzzy Drone Arena Demo](17-Drone-Arena-Demo.md) — a ready-made example with nine agents.
 18. [Fuzzy Turret Defense Demo](18-Turret-Defense-Demo.md) — a turret defending against drone waves with three chained Mamdani systems.
+20. [Fuzzy Rocket Landing Demo](20-Rocket-Landing-Demo.md) — a rocket landing with two fuzzy control loops and a free orbital camera.
+21. [Fuzzy Canyon Chase Demo](21-Canyon-Chase-Demo.md) — editing the track, volumetric passage checks, and steering a group of drones.

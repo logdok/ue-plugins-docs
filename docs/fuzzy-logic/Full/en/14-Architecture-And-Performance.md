@@ -4,7 +4,7 @@
 
 ## Module Boundaries
 
-`FuzzyLogic` is a runtime module with no Slate or UMG. It contains the data model, the parser, the inference engine, the component, the subsystem, the Data Asset, and JSON.
+`FuzzyLogic` is a runtime module with no Slate or UMG. It contains the data model, the single expression parser, inference engine, component, subsystem, Data Asset, JSON, and sampled coverage analyzer.
 
 `FuzzyLogicUMG` depends on the runtime and adds only drawing. `FuzzyLogicEditor` and `FuzzyLogicTests` are `Editor`-type modules and don't end up in the game runtime.
 
@@ -25,7 +25,7 @@ The main multipliers:
 - the number of outputs;
 - `Sample Count` for surface-based methods.
 
-`Weighted Average` doesn't build a discretized surface and is usually the cheapest. Choose it based on the model's nature, not just for speed. The one exception is a negated consequent (`THEN X IS NOT A`): a complemented shape has no analytic representative value, so the engine integrates it numerically — that rule stops being cheap.
+`Weighted Average` doesn't build a discretized surface and is usually the cheapest. Choose it based on the model's nature, not just for speed. Consequent hedges transform firing strengths and therefore do not require extra shape integration.
 
 ## Memory Per Agent
 
@@ -121,6 +121,10 @@ Separate `FFuzzyInferenceEngine` instances are independent. An engine that's imm
 
 The runtime doesn't need external JSON if the system is stored in a Data Asset. `FuzzyLogicEditor` and `FuzzyLogicTests` aren't loaded in a shipping build. `FuzzyLogicUMG` is only needed by projects with runtime graphs.
 
+The current code passed `BuildPlugin -StrictIncludes` for Mac `arm64+x64`: Editor Development, Game Development, and Game Shipping. This build disables unity and PCH, so it also catches accidental reliance on headers included by a neighboring `.cpp`. Other platforms in the allow list require their own SDK and verification before claiming a ready binary package.
+
 ## Extensibility
 
 New membership functions are added as `USTRUCT`s derived from `FFuzzyMembershipFunction`. The registry, JSON, and drawing all use reflection, so a central switch for each new type isn't needed.
+
+New hedges are registered from C++ with a stable ID and semantic version. A compiled engine copies the implementation into its own snapshot; see [10 — C++ Integration](10-CPP-Integration.md) for the extension contract.

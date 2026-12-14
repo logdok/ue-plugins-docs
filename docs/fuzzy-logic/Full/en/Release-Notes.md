@@ -7,6 +7,43 @@ before you upgrade. Newest first.
 
 ---
 
+## 2.0
+
+The second major release. **Unreal Engine 5.8.**
+
+### Rule Language
+
+**Expressions with parentheses.** A rule can mix `AND` and `OR`. `AND` binds tighter, and parentheses set the order explicitly: `IF (A IS Low OR B IS High) AND C IS Near THEN …`. `ANY` in an antecedent is a condition that always holds fully (degree 1). See [06 — Rule Language](06-Rule-Language.md).
+
+**Hedges.** `VERY`, `SOMEWHAT`, `EXTREMELY` and `SELDOM` modify a condition's degree in the antecedent or a rule's strength in the consequent. Custom hedges are registered from C++ with a stable ID and `SemanticVersion`. See [06 — Rule Language](06-Rule-Language.md) and [10 — C++ Integration](10-CPP-Integration.md).
+
+### Dependable Results
+
+**Policies for incomplete data.** **Missing Input Policy**, **Out Of Range Input Policy** and **No Activation Policy** decide what happens to a missing input, an out-of-range value, and an output no rule fired for: substitute a value or report an error. See [07 — Inference And Settings](07-Inference-And-Settings.md).
+
+**Statuses and strict outputs.** A result carries input and output statuses and machine-readable diagnostic codes. **Try Evaluate Output** returns an output only when it is a real answer rather than a fallback. `NaN` and infinite values are rejected at the evaluation boundary. See [09 — Blueprint Integration](09-Blueprint-Integration.md).
+
+**Atomic model replacement.** **Try Apply Inline System** and JSON import validate a candidate first. On any error the previous system stays unchanged.
+
+### Explaining Decisions
+
+**Rule tracing.** `Trace Level = Rules` reports each rule's strength, and `Detailed` every condition and operator. A result includes the exact consequent contributions.
+
+**Conflicts.** An author can declare pairs of incompatible consequents. The result reports when both cross their thresholds. See [12 — Diagnostics And Validation](12-Diagnostics-And-Validation.md).
+
+**Coverage analysis.** **Analyze Coverage 1D** and **2D** evaluate a system over a grid and show points without a real answer, rules that never fired, and conflicts. The asset editor has a Coverage tab for the same check.
+
+### Demos
+
+The [Fuzzy Rocket Landing Demo](20-Rocket-Landing-Demo.md) lands a rocket with two fuzzy control loops. The [Fuzzy Canyon Chase Demo](21-Canyon-Chase-Demo.md) adds an editable canyon with tunnels, a bridge, pillars, and a narrow cleft that drones pass on their side.
+
+### Before Upgrading
+
+- The JSON schema is now `3`. Import accepts only the current schema, so presets saved by 1.0 (schema `2`) are not converted automatically. Export them again from the updated editor or update the files by hand following [11 — JSON Presets](11-JSON-Presets.md).
+- Runtime modules list these platforms: Win64, Mac, IOS, Android, Linux, LinuxArm64, TVOS, and VisionOS.
+
+---
+
 ## 1.0
 
 The first public release. **Unreal Engine 5.8.**

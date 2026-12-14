@@ -59,6 +59,8 @@ For `Draw Fuzzy Set` and `Draw Fuzzy Variable`, a `Samples = 129` parameter is u
 
 Drawing works through the base `FFuzzyMembershipFunction`, so a new C++ shape is rendered without separate drawing code.
 
+Consequent hedges are part of the real surface: `BuildOutputSurface` applies the `NOT / VERY / SOMEWHAT / EXTREMELY / SELDOM` chain to each rule strength before implication. Plot with `RuleActivations` from the same `FFuzzyInferenceResult`; a result from another model revision is stale.
+
 ## Weighted Average
 
 This method doesn't use the aggregated surface to compute the number. If you're building explanatory UI, mark the curve as illustrative, just as the Data Asset editor does.

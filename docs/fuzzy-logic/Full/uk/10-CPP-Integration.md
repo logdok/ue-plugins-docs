@@ -47,7 +47,12 @@ const TMap<FName, float> Inputs = {
     { TEXT("Health"), 72.0f }
 };
 const FFuzzyInferenceResult Result = Engine.Evaluate(Inputs);
-const float Aggression = Result.GetOutput(TEXT("Aggression"), 0.0f);
+float Aggression = 0.0f;
+EFuzzyOutputStatus Status;
+if (!Result.TryGetOutput(TEXT("Aggression"), Aggression, Status, true))
+{
+    return;
+}
 ```
 
 `Compile` парсить і зв’язує правила з індексами один раз. `Evaluate` після цього не шукає рядки правил.
@@ -150,7 +155,8 @@ TMap<FName, float> Inputs;
 | Метод | Призначення |
 |---|---|
 | `GetEngine` | Спільний скомпільований рушій, компіляція на перший запит. Null для null-асета |
-| `EvaluateAsset` / `EvaluateAssetOutput` | Обчислення одним викликом, доступне й у Blueprint |
+| `EvaluateAsset` / `EvaluateAssetWithTrace` | Повний результат із потрібною деталізацією |
+| `TryEvaluateAssetOutput` | Строгий вихід зі статусом без маскування fallback |
 | `PrepareAsset` | Скомпілювати завчасно, наприклад на екрані завантаження |
 | `ValidateAsset` | Скомпілювати за потреби й зібрати діагностику |
 | `InvalidateAsset` / `InvalidateAll` | Скинути кеш після зміни системи в рантаймі |
@@ -183,6 +189,27 @@ if (Engine.BuildOutputSurface(TEXT("Aggression"), Result.RuleActivations, Surfac
 ```
 
 Доступні `Centroid`, `Bisector`, `MeanOfMaxima`, `SmallestOfMaxima`, `LargestOfMaxima`, `WeightedAverage` та універсальний `Apply`.
+
+## Власний hedge
+
+Реєструйте чисті модифікатори під час запуску свого модуля, до завантаження або компіляції fuzzy-систем:
+
+```cpp
+#include "Types/FuzzyRuleExpression.h"
+
+FFuzzyHedgeDefinition Intensify;
+Intensify.Id = TEXT("INTENSIFY");
+Intensify.SemanticVersion = TEXT("mygame.intensify/1");
+Intensify.Transform = [](float U) { return U * U * U; };
+
+FText Error;
+if (!FFuzzyHedgeRegistry::Get().Register(Intensify, Error))
+{
+    UE_LOG(LogTemp, Error, TEXT("%s"), *Error.ToString());
+}
+```
+
+Після цього правило може містити `IF Signal IS INTENSIFY High THEN Response IS Strong`. ID має бути переносимим identifier; функція повинна бути чистою, детермінованою та повертати скінченне число в `[0,1]`. Реєстр перевіряє 257 точок діапазону й відхиляє повторний ID. Engine копіює definition під час `Compile`, тому подальші реєстрації не змінюють готовий snapshot. Інша реалізація має надати той самий ID і `SemanticVersion`; відсутню реалізацію треба вважати помилкою конфігурації.
 
 ## Потоки
 

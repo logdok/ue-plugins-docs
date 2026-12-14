@@ -68,9 +68,9 @@ IF Distance IS Near AND Health IS Low THEN Aggression IS Cautious WITH 0.8
 |---|---|
 | `bSuccess` | Чи завершився висновок без помилок |
 | `InputMemberships` | Ступені належності входів |
-| `OutputActivations` | Активації вихідних множин |
+| `OutputActivations` | Активації вихідних множин після hedges наслідку |
 | `Outputs` | Чіткі числа за іменами виходів |
-| `RuleActivations` | Сила кожного авторського правила |
+| `RuleActivations` | Зважена сила передумови кожного правила до hedges наслідку |
 | `Diagnostics` | Помилки, попередження та інформація |
 
 ## Data Asset та inline-система

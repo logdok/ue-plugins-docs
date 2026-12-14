@@ -64,4 +64,4 @@ Fuzzy Logic обчислює плавні ступені та числові р�
 
 ## Де подивитися повний робочий приклад?
 
-Відкрийте `/FuzzyLogic/Demo/FuzzyDroneArena/Maps/FuzzyDroneArena` або `/FuzzyLogic/Demo/FuzzyTurretDefense/Maps/FuzzyTurretDefense`. Опис структури та вимкнення демо наведено в [16 — Демонстраційний контент](16-Demo-Content.md).
+Відкрийте `/FuzzyLogic/Demo/FuzzyDroneArena/Maps/FuzzyDroneArena`, `/FuzzyLogic/Demo/FuzzyTurretDefense/Maps/FuzzyTurretDefense` або `/FuzzyLogic/Demo/FuzzyRocketLanding/Maps/FuzzyRocketLanding`. Опис структури та вимкнення демо наведено в [16 — Демонстраційний контент](16-Demo-Content.md).

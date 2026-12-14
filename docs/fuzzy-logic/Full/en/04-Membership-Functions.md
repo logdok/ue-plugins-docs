@@ -29,7 +29,7 @@ Every shape has an `Inverted` flag. It replaces the degree with `1 - μ(x)`. Thi
 - Start with `Triangle` and `Trapezoid`: they're easy to read and tune.
 - Use `Ramp` or `Sigmoid` for "the more, the stronger" concepts.
 - Choose `Gaussian` or `Bell` when the derivative needs to be smooth.
-- `Singleton` pairs best with `Weighted Average` for fast, near-Sugeno-style systems.
+- `Singleton` pairs well with Mamdani `Weighted Average (Height)` for fast sparse-output systems. This remains Mamdani and does not create a Sugeno consequent.
 - `Constant` is useful for a constant premise or a fixed alpha-cut.
 
 ## Overlap and Coverage

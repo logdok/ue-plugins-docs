@@ -55,15 +55,14 @@ IF Distance IS Mid AND Integrity IS High THEN Aggression IS Watchful
 IF Distance IS Far THEN Aggression IS Watchful
 
 IF Distance IS Near THEN OrbitSpeed IS Slow
-IF Distance IS Mid THEN OrbitSpeed IS Fast
-IF Distance IS Far THEN OrbitSpeed IS Fast
+IF (Distance IS Mid OR Distance IS Far) THEN OrbitSpeed IS Fast
 
 IF ReactorHeat IS Cool THEN Altitude IS Low
 IF ReactorHeat IS Hot THEN Altitude IS High
 IF Integrity IS Low THEN Altitude IS High WITH 0.75
 ```
 
-`Aggression` балансує можливість проти ризику: близькість до гарячого реактора підвищує її, але низька цілісність поблизу тягне її назад униз, а дрон середньої дистанції обирає `Watchful` лише за умови справності. Далекі дрони завжди `Watchful` — немає правила `Far AND *`, що веде до `Aggressive` чи `Cautious`, тож самотній далекий дрон практично незалежно від інших входів осідає на середній множині. `OrbitSpeed` залежить лише від `Distance`: дрони впритул до реактора сповільнюються (щоб не проскочити повз нього), тоді як дрони середньої й далекої дистанції обидва рухаються швидко. `Altitude` напряму слідує за `ReactorHeat`, а пошкоджені дрони (`Integrity IS Low`) також підіймаються — але зі зниженою вагою `WITH 0.75`, тож у разі розбіжності тепло все одно домінує над висотою.
+`Aggression` балансує можливість проти ризику: близькість до гарячого реактора підвищує її, але низька цілісність поблизу тягне її назад униз, а дрон середньої дистанції обирає `Watchful` лише за умови справності. Далекі дрони завжди `Watchful` — немає правила `Far AND *`, що веде до `Aggressive` чи `Cautious`, тож самотній далекий дрон практично незалежно від інших входів осідає на середній множині. `OrbitSpeed` залежить лише від `Distance`: дрони впритул до реактора сповільнюються (щоб не проскочити повз нього), тоді як дрони середньої й далекої дистанції обидва рухаються швидко. `Altitude` напряму слідує за `ReactorHeat`, а пошкоджені дрони (`Integrity IS Low`) також підіймаються — зі зниженою вагою `WITH 0.75`, яка обмежує силу цього правила, але не задає безумовного пріоритету іншим правилам.
 
 ## Як дев’ять дронів ділять одну систему
 
@@ -123,6 +122,7 @@ const FFuzzyInferenceResult Result = Brain->Evaluate(Inputs);
 `DA_DroneBehavior` побудовано з `DroneBehavior.json` через `FuzzyLogicStatics.load_fuzzy_system_from_json`. Під час виконання дрони читають Data Asset напряму; JSON не парситься кожного кадру й не потрібен запакованій сцені.
 
 Можна також відкрити `DA_DroneBehavior`, змінити систему в редакторі та натиснути **Save To JSON**, щоб синхронізувати зовнішній пресет вручну.
+Після редагування JSON натисніть **Load Preset** у `DA_DroneBehavior` та збережіть Data Asset, щоб сцена використовувала нові правила.
 
 ## Що спробувати
 

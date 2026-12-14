@@ -87,19 +87,20 @@ This system combines accuracy, threat priority, and thermal state. Its output, `
 
 ### What the `FireAuthorization` Values Mean
 
-- `0…0.42`: the `Inhibit` set is active; firing isn't allowed.
+- `0…0.42`: a low output region; the authorization threshold prevents a shot.
 - roughly `0.30…0.78`: the `Standby` region; the system may still track the target, but conditions aren't sufficient to fire.
 - `0.68…1`: `Authorize` is active; the closer the result to `0.94`, the stronger the combined case for firing.
 
 In the demo Blueprint, firing is actually permitted by the check `FireAuthorization > 0.64` together with a zero `FireCooldown`. The threshold is lower than the start of `Authorize` (`0.68`) so that no abrupt switching occurs in the transition zone, while still ensuring low, indeterminate results can't trigger a shot.
 
-Safety rules take priority: `Unsafe`, `Low`, or `Hot` lead to `Inhibit`. Only the combination of `Locked`, `High`, and `Safe` gives `Authorize`; `Marginal`, `High`, `Safe` gives an intermediate `Standby`.
+One `OR` rule combines `Unsafe`, `Low`, and `Hot` into a contribution to `Inhibit`. The combination of `Locked`, `High`, and `Safe` contributes to `Authorize`; `Marginal`, `High`, and `Safe` contributes to `Standby`. These contributions are aggregated, so `Inhibit` is not an unconditional block: the Blueprint threshold determines whether a shot occurs.
 
 ## The Role of JSON
 
 `DA_RadarAssessment`, `DA_TrackingControl`, and `DA_FireControl` were each built from their matching JSON file (`RadarAssessment.json`, `TrackingControl.json`, `FireControl.json`) via `FuzzyLogicStatics.load_fuzzy_system_from_json`. At runtime, `BP_FuzzyTurret` reads the three Data Assets directly; none of the JSON files is parsed at runtime or needed by a packaged build.
 
 You can also open any of the three Data Assets, change the system in the editor, and click **Save To JSON** to manually sync the external preset.
+After editing a JSON file, click **Load Preset** in its Data Asset and save the asset so the scene uses the updated rules.
 
 ## What to Try
 

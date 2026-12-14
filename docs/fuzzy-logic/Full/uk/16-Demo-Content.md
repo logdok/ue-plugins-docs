@@ -2,10 +2,12 @@
 
 *[🇬🇧 English](../en/16-Demo-Content.md) | 🇺🇦 Українська*
 
-Плагін містить дві готові карти. Якщо корінь `Plugins` не видно в Content Browser, спершу увімкніть його через іконку налаштувань (шестерня) → **Show Plugin Content**, а потім перейдіть у **Plugins → Fuzzy Logic Content → Demo**, де кожне демо має власну підпапку:
+Плагін містить чотири готові карти. Якщо корінь `Plugins` не видно в Content Browser, спершу увімкніть його через іконку налаштувань (шестерня) → **Show Plugin Content**, а потім перейдіть у **Plugins → Fuzzy Logic Content → Demo**, де кожне демо має власну підпапку:
 
 - `FuzzyDroneArena/Maps/FuzzyDroneArena`;
-- `FuzzyTurretDefense/Maps/FuzzyTurretDefense`.
+- `FuzzyTurretDefense/Maps/FuzzyTurretDefense`;
+- `FuzzyRocketLanding/Maps/FuzzyRocketLanding`;
+- [`FuzzyCanyonChase/Maps/FuzzyCanyonChase`](21-Canyon-Chase-Demo.md) — груповий політ через каньйон, тунелі та під мостом.
 
 Дані, Blueprints, матеріали та карти лежать у `Plugins/FuzzyLogic/Content/Demo`. Їхні пакети належать плагіну, тому не потрібно копіювати файли до `Content` вашого проєкту.
 
@@ -13,7 +15,7 @@
 
 `FuzzyLogic` містить ядро нечіткого висновку. Код Drone Arena винесено до окремого runtime-модуля `FuzzyLogicDemo`; він не є залежністю ядра та не змінює роботу систем, компонентів, JSON або UMG.
 
-Модуль потрібен картам Drone Arena та Turret Defense. У Turret Defense ігрова поведінка турелі, цілей, снарядів і фізичних гільз зібрана у Blueprints; модуль додає лише орбітальний контролер і панель живого нечіткого висновку у viewport. Гільзи з'являються з бічного вікна гармати, реагують на фізику, накопичуються на підлозі до 14 секунд і потім автоматично зникають.
+Модуль потрібен усім чотирьом демонстраційним картам. У Turret Defense ігрова поведінка турелі, цілей, снарядів і фізичних гільз зібрана у Blueprints; модуль додає лише орбітальний контролер і панель живого нечіткого висновку у viewport. Гільзи з'являються з бічного вікна гармати, реагують на фізику, накопичуються на підлозі до 14 секунд і потім автоматично зникають. У Rocket Landing модуль містить ракету, посадковий майданчик, контролер огляду й HUD.
 
 ## Панель Fire Control у Turret Defense
 

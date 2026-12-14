@@ -55,15 +55,14 @@ IF Distance IS Mid AND Integrity IS High THEN Aggression IS Watchful
 IF Distance IS Far THEN Aggression IS Watchful
 
 IF Distance IS Near THEN OrbitSpeed IS Slow
-IF Distance IS Mid THEN OrbitSpeed IS Fast
-IF Distance IS Far THEN OrbitSpeed IS Fast
+IF (Distance IS Mid OR Distance IS Far) THEN OrbitSpeed IS Fast
 
 IF ReactorHeat IS Cool THEN Altitude IS Low
 IF ReactorHeat IS Hot THEN Altitude IS High
 IF Integrity IS Low THEN Altitude IS High WITH 0.75
 ```
 
-`Aggression` balances opportunity against risk: being near a hot reactor pushes it up, but low integrity while near pulls it back down, and a mid-range drone only commits to `Watchful` while healthy. Distant drones are always `Watchful` — there's no rule for `Far AND *` that reaches `Aggressive` or `Cautious`, so a lone distant drone settles on the middle set almost regardless of its other inputs. `OrbitSpeed` depends on `Distance` alone: drones hugging the reactor slow down (to avoid overshooting it), while mid-range and far drones both move fast. `Altitude` tracks `ReactorHeat` directly, with damaged drones (`Integrity IS Low`) also climbing — at a reduced `WITH 0.75` weight, so heat still dominates altitude when the two disagree.
+`Aggression` balances opportunity against risk: being near a hot reactor pushes it up, but low integrity while near pulls it back down, and a mid-range drone only commits to `Watchful` while healthy. Distant drones are always `Watchful` — there's no rule for `Far AND *` that reaches `Aggressive` or `Cautious`, so a lone distant drone settles on the middle set almost regardless of its other inputs. `OrbitSpeed` depends on `Distance` alone: drones hugging the reactor slow down (to avoid overshooting it), while mid-range and far drones both move fast. `Altitude` tracks `ReactorHeat` directly, with damaged drones (`Integrity IS Low`) also climbing — at a reduced `WITH 0.75` weight that limits this rule's strength without giving other rules unconditional priority.
 
 ## How Nine Drones Share One System
 
@@ -123,6 +122,7 @@ The HUD's legend swatches (`0.0 CALM`, `0.5 ADAPT`, `1.0 APPROACH`) mark this ex
 `DA_DroneBehavior` was built from `DroneBehavior.json` via `FuzzyLogicStatics.load_fuzzy_system_from_json`. At runtime, the drones read the Data Asset directly; the JSON isn't parsed every frame and isn't needed by the packaged scene.
 
 You can also open `DA_DroneBehavior`, change the system in the editor, and click **Save To JSON** to manually sync the external preset.
+After editing the JSON file, click **Load Preset** in `DA_DroneBehavior` and save the Data Asset so the scene uses the new rules.
 
 ## What to Try
 

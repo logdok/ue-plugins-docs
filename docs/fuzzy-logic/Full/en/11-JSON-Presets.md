@@ -54,17 +54,20 @@ FFuzzySystemJson::ResolveProjectRelativePath(
 
 Every operation returns a `bool`; `OutError` explains a failure.
 
-## Schema 2
+## Schema 3
 
 ```json
 {
-  "SchemaVersion": 2,
+  "SchemaVersion": 3,
   "Settings": {
     "AndOperator": "Minimum",
     "OrOperator": "Maximum",
     "Implication": "Clip",
     "Aggregation": "Maximum",
     "DefuzzificationMethod": "Centroid",
+    "MissingInputPolicy": "UseDefault",
+    "OutOfRangeInputPolicy": "Clamp",
+    "NoActivationPolicy": "RangeMidpoint",
     "SampleCount": 201
   },
   "Inputs": [
@@ -100,20 +103,22 @@ Every operation returns a `bool`; `OutError` explains a failure.
   ],
   "Rules": [
     "IF Distance IS Near THEN Aggression IS Bold"
-  ]
+  ],
+  "Conflicts": []
 }
 ```
 
 ## Fields
 
-- `SchemaVersion` — the format version. A document with a newer, unknown version is rejected.
+- `SchemaVersion` — the technical format number. Import accepts only the exact current schema; older documents are not converted.
 - `Settings` — all math settings; missing fields get default values.
 - `Inputs`, `Outputs` — arrays of variables.
 - `Name` and `Range` — required for a variable.
 - `DefaultValue` — defaults to `0`.
 - `Sets` — an array of sets with `Name` and `Function`.
 - `Rules` — an array of authored rule text.
+- `Conflicts` — optional author-declared incompatible consequent pairs and strength thresholds.
 
 `Function.Type` accepts `Triangle`, `Trapezoid`, `Gaussian`, `Bell`, `Sigmoid`, `Ramp`, `JShape`, `Singleton`, `Constant`, or a registered custom type. Every shape supports `"Inverted": true`.
 
-An unknown type, or corrupted or truncated JSON, ends with a clean error without crashing the editor.
+Import is atomic: an unknown type, `NaN`/infinity, or a corrupt or truncated document returns an error without changing the previous system. `SchemaVersion` protects the file format; there is no separate rule-language version field because one current grammar is supported.

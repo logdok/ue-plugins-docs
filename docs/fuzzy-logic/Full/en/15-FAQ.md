@@ -64,4 +64,4 @@ After compilation, an immutable `FFuzzyInferenceEngine` can be evaluated in para
 
 ## Where can I see a full working example?
 
-Open `/FuzzyLogic/Demo/FuzzyDroneArena/Maps/FuzzyDroneArena` or `/FuzzyLogic/Demo/FuzzyTurretDefense/Maps/FuzzyTurretDefense`. The structure and how to disable the demo are described in [16 — Demo Content](16-Demo-Content.md).
+Open `/FuzzyLogic/Demo/FuzzyDroneArena/Maps/FuzzyDroneArena`, `/FuzzyLogic/Demo/FuzzyTurretDefense/Maps/FuzzyTurretDefense`, or `/FuzzyLogic/Demo/FuzzyRocketLanding/Maps/FuzzyRocketLanding`. The structure and how to disable the demo are described in [16 — Demo Content](16-Demo-Content.md).
