@@ -30,7 +30,7 @@ HUD показує висоту над майданчиком, фактичну 
 
 Сцена використовує `Audio/S_LandingEngine`. Скрипт `Tools/prepare_rocket_landing_audio.py` дає змогу повторно підготувати моно-WAV з наданого запису; генератор сцени імпортує звук лише за відсутності асета й зберігає наявний асет або ручне призначення.
 
-У `Demo/FuzzyRocketLanding` лежать обидва `UFuzzySystemAsset` (`DA_VerticalGuidance`, `DA_LateralGuidance`), їхні читабельні пресети `VerticalGuidance.json` і `LateralGuidance.json`, карта та папка `Materials`. Матеріали сцени побудовані за схемою **`M_RocketDemo` → `MI_*`**: змінюйте колір, світіння, металічність і шорсткість у Material Instances. Повторний запуск [генератора](../../../Tools/create_fuzzy_rocket_landing.py) не переписує наявний мастер-матеріал, інстанси чи ручні призначення матеріалів на директорі; він оновлює Data Asset із JSON та заповнює лише відсутні посилання.
+У `Demo/FuzzyRocketLanding` лежать обидва `UFuzzySystemAsset` (`DA_VerticalGuidance`, `DA_LateralGuidance`), їхні читабельні пресети `VerticalGuidance.json` і `LateralGuidance.json`, карта та папка `Materials`. Матеріали сцени побудовані за схемою **`M_RocketDemo` → `MI_*`**: змінюйте колір, світіння, металічність і шорсткість у Material Instances.
 
 Після зміни JSON відкрийте відповідний Data Asset, натисніть **Load Preset** і збережіть його. Сцена під час виконання використовує Data Asset, а не читає JSON із диска. Для експериментів змініть правила, наприклад момент переходу `Brake` → `Emergency`, і порівняйте телеметрію та характер посадки.
 

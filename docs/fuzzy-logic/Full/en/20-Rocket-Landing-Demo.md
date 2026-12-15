@@ -30,7 +30,7 @@ These input and output names belong to the demo assets only. The plugin itself h
 
 The scene uses `Audio/S_LandingEngine`. `Tools/prepare_rocket_landing_audio.py` can regenerate its mono WAV source from the supplied recording; the scene generator imports the sound if missing and preserves an existing sound asset or manual assignment.
 
-`Demo/FuzzyRocketLanding` contains `DA_VerticalGuidance`, `DA_LateralGuidance`, their editable `VerticalGuidance.json` and `LateralGuidance.json` presets, the map, and `Materials`. Scene materials follow **`M_RocketDemo` → `MI_*`**. Edit color, glow, metallic, and roughness on the Material Instances. Re-running the [generator](../../../Tools/create_fuzzy_rocket_landing.py) preserves the master material, existing instances, and manual material assignments on the director; it refreshes the Data Assets from JSON and fills only missing references.
+`Demo/FuzzyRocketLanding` contains `DA_VerticalGuidance`, `DA_LateralGuidance`, their editable `VerticalGuidance.json` and `LateralGuidance.json` presets, the map, and `Materials`. Scene materials follow **`M_RocketDemo` → `MI_*`**. Edit color, glow, metallic, and roughness on the Material Instances.
 
 After editing JSON, open the corresponding Data Asset, click **Load Preset**, then save it. At runtime the scene uses the Data Asset and does not read JSON from disk. To experiment, adjust a rule such as the transition from `Brake` to `Emergency`, then compare telemetry and landing behavior.
 

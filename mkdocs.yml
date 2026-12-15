@@ -91,6 +91,8 @@ nav:
           - 16 Demo Content: fuzzy-logic/Full/en/16-Demo-Content.md
           - 17 Fuzzy Drone Arena Demo: fuzzy-logic/Full/en/17-Drone-Arena-Demo.md
           - 18 Fuzzy Turret Defense Demo: fuzzy-logic/Full/en/18-Turret-Defense-Demo.md
+          - 20 Fuzzy Rocket Landing Demo: fuzzy-logic/Full/en/20-Rocket-Landing-Demo.md
+          - 21 Fuzzy Canyon Chase Demo: fuzzy-logic/Full/en/21-Canyon-Chase-Demo.md
       - Full Edition (Українська):
           - Посібник: fuzzy-logic/Full/uk/README.md
           - Примітки до випуску: fuzzy-logic/Full/uk/Release-Notes.md
@@ -112,6 +114,8 @@ nav:
           - 16 Демонстраційний контент: fuzzy-logic/Full/uk/16-Demo-Content.md
           - 17 Демо Fuzzy Drone Arena: fuzzy-logic/Full/uk/17-Drone-Arena-Demo.md
           - 18 Демо Fuzzy Turret Defense: fuzzy-logic/Full/uk/18-Turret-Defense-Demo.md
+          - 20 Демо Fuzzy Rocket Landing: fuzzy-logic/Full/uk/20-Rocket-Landing-Demo.md
+          - 21 Демо Fuzzy Canyon Chase: fuzzy-logic/Full/uk/21-Canyon-Chase-Demo.md
   - Interaction System:
       - Overview: interaction-system/index.md
       - Full Edition (English):

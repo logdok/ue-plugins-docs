@@ -60,4 +60,4 @@ Do not simplify fuzzy expressions using Boolean identities. Repeating a conditio
 - duplicate rules reinforce each other under summing aggregation;
 - `RuleActivations` follows authored rule indices.
 
-See the [portable hedge specification](../../Specification/Hedges.md) and [07 — Inference And Settings](07-Inference-And-Settings.md).
+Norms and defuzzification are described in [07 — Inference And Settings](07-Inference-And-Settings.md).
